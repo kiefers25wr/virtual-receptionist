@@ -3,55 +3,202 @@
 
 <head>
   <meta charset="UTF-8">
-  <title>Ask Claire</title>
+  <title>Ask Maxine</title>
 
   <style>
     body {
       margin: 0;
       padding: 40px 0;
       font-family: Arial, sans-serif;
-      background: #f5f7fa;
+
+      /* Faded coop-wood background */
+      background: url("assets/coop_wood_bg.jpg") repeat center;
+      background-size: cover;
+
       display: flex;
       justify-content: center;
     }
 
     .chat-wrapper {
-      width: 600px;
-      background: white;
-      border-radius: 18px;
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.15);
-      padding: 20px;
+      background: url("assets/brown_wood_frame.jpg") center/cover no-repeat;
+      padding: 40px;
+      /* thicker border spacing */
+      border-radius: 12px;
+      box-shadow: none;
+      /* remove modern shadow */
+      width: 620px;
     }
 
     h1 {
       text-align: center;
-      margin-top: 0;
-      margin-bottom: 10px;
-      font-size: 26px;
+      margin: 0 0 10px;
+      font-size: 28px;
       font-weight: bold;
-      color: #333;
+      color: #fff8e6;
+      /* warm egg-shell white */
+      text-shadow: 2px 2px 4px #000;
+    }
+
+    /* Inside the coop box */
+    .chat-area {
+      width: 100%;
+      height: 500px;
+      position: relative;
+
+      background-image: url("assets/coop_bg.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+
+      border: none;
+      border-radius: 20px;
+
+      display: flex;
+      padding: 0;
+      /* no padding so alignment stays exact */
+    }
+
+    /* Chicken image box */
+    .chicken-box {
+      width: 50%;
+      height: 100%;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      padding-left: 30px;
+      /* adjust until chicken sits nicely */
+    }
+
+    .chicken-box img {
+      width: 85%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    /* Messages */
+    .messages {
+      width: 50%;
+      height: 100%;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bubble {
+      max-width: 78%;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      border-radius: 12px;
+      font-size: 16px;
+      line-height: 1.3;
+    }
+
+    .user {
+      background: #3b82f6;
+      color: white;
+      margin-left: auto;
+      border-bottom-right-radius: 4px;
+    }
+
+    .maxine {
+      background: #fff4d7;
+      /* egg-shell */
+      border: 1px solid #ccb894;
+      color: #3a2f1a;
+      /* coop brown */
+      border-bottom-left-radius: 4px;
+    }
+
+    /* Input area */
+    .input-area {
+      margin-top: 15px;
+      display: flex;
+      gap: 10px;
+    }
+
+    #input {
+      flex-grow: 1;
+      font-size: 16px;
+      padding: 12px 15px;
+      border-radius: 8px;
+      border: 2px solid #c49a61;
+      background: #fff9ec;
+    }
+
+    #send {
+      background: #8b5e2e;
+      /* warm wood-brown */
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      font-size: 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    #send:hover {
+      background: #6e481f;
+    }
+
+
+
+    .lang-toggle {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .lang-btn {
+      padding: 6px 12px;
+      border-radius: 14px;
+      border: 1px solid #ccc;
+      background: #f3f4f6;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .lang-btn.active {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #fff;
+      font-weight: bold;
     }
 
     .chat-area {
-      display: flex;
+      /* display: flex;
       border: 1px solid #e0e0e0;
       border-radius: 16px;
       padding: 20px;
       margin-top: 15px;
-      height: 400px;
+      height: 400px; */
+      background-image: url('assets/coop_bg.jpg');
+      background-size: cover;
+      /* or 'contain' */
+      background-position: center;
+      background-repeat: no-repeat;
     }
 
-    .claire-box {
-      width: 180px;
+    .chicken-box {
+      width: 330px;
       flex-shrink: 0;
       display: flex;
-      align-items: flex-start;
+      align-items: center;
+      justify-content: center;
     }
 
-    .claire-box img {
-      width: 160px;
+    .chicken-box img {
+      width: 100%;
       height: auto;
-      border-radius: 10px;
+      object-fit: contain;
+      object-position: bottom;
+      /* <-- pushes chickens downward */
+      transform: translateY(50px);
+      /* <-- fine-tune vertical shift */
     }
 
     .messages {
@@ -76,7 +223,7 @@
       border-bottom-right-radius: 4px;
     }
 
-    .claire {
+    .maxine {
       background: #ececec;
       color: #333;
       border-bottom-left-radius: 4px;
@@ -116,11 +263,16 @@
 <body>
 
   <div class="chat-wrapper">
-    <h1>Ask Maxine/Brunhilde, the Receptionists</h1>
+    <h1>Ask the Chicken Receptionist</h1>
+
+    <div class="lang-toggle">
+      <button id="btn-en" class="lang-btn active">English</button>
+      <button id="btn-de" class="lang-btn">Deutsch</button>
+    </div>
 
     <div class="chat-area">
-      <div class="claire-box">
-        <img src="claire.png" alt="Claire">
+      <div class="chicken-box">
+        <img id="maxine-img" src="assets/maxine_default.png" alt="maxine">
       </div>
 
       <div class="messages" id="messages"></div>
@@ -136,6 +288,25 @@
     const sendBtn = document.getElementById("send");
     const input = document.getElementById("input");
     const messages = document.getElementById("messages");
+    const maxineImg = document.getElementById("maxine-img");
+    const btnEn = document.getElementById("btn-en");
+    const btnDe = document.getElementById("btn-de");
+
+    let currentLang = "en"; // "en" or "de"
+
+    btnEn.addEventListener("click", () => {
+      currentLang = "en";
+      btnEn.classList.add("active");
+      btnDe.classList.remove("active");
+      input.placeholder = "Type your question...";
+    });
+
+    btnDe.addEventListener("click", () => {
+      currentLang = "de";
+      btnDe.classList.add("active");
+      btnEn.classList.remove("active");
+      input.placeholder = "Frag die Henne was...";
+    });
 
     function addBubble(text, sender) {
       const div = document.createElement("div");
@@ -155,11 +326,17 @@
       const res = await fetch("/ask", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: msg })
+        body: JSON.stringify({ message: msg, lang: currentLang })
       });
 
       const data = await res.json();
-      addBubble(data.reply, "claire");
+
+      // Update chicken image based on mood
+      if (data.moodImage) {
+        maxineImg.src = data.moodImage;
+      }
+
+      addBubble(data.reply, "maxine");
     }
 
     sendBtn.addEventListener("click", sendMessage);
